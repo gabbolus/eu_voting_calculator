@@ -149,7 +149,6 @@ a{color:var(--yes)}
       <div class="row">
         <button data-set="yes">All in favour</button><button data-set="no">All against</button>
         <button data-top="3">3 largest against</button><button data-top="4">4 largest against</button>
-        <button data-preset="NL,AT,DK,SE,FI" title="Netherlands, Austria, Denmark, Sweden and Finland">“Frugal” states against</button>
       </div>
     </section>
     <section class="panel" aria-labelledby="coh">
@@ -327,7 +326,6 @@ for(const[id,k]of[["ts","s"],["tp","p"],["tb","b"]])$(id).oninput=e=>{T[k]=+e.ta
 const against=f=>{S.forEach(x=>x.v=f(x)?"no":"yes");render()};
 document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>against(()=>b.dataset.set==="no"));
 document.querySelectorAll("[data-top]").forEach(b=>b.onclick=()=>{const t=desc(S).slice(0,+b.dataset.top);against(x=>t.includes(x))});
-document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{const l=b.dataset.preset.split(",");against(x=>l.includes(x.c))});
 $("coal").onclick=e=>{const i=e.target.dataset.coal;if(i===undefined)return;const[,set,v]=COAL[i];against(x=>set.includes(x)===(v==="no"));
   if($("outcome").getBoundingClientRect().top<0)$("outcome").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 $("rows").onchange=e=>{const d=e.target.dataset;if(d.i!==undefined)S[d.i].v=e.target.value;else{const p=digits(e.target.value);if(p>0&&p<1e10)S[d.p].p=p}render()};
